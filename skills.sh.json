@@ -1,3 +1,5 @@
 {
-  "paths": []
+  "paths": [
+    "./plugins/think-well/skills"
+  ]
 }

@@ -6,7 +6,7 @@ Small, tested [Agent Skills](https://agentskills.io) for Claude and other agents
 
 | Skill | What it does | Results |
 |---|---|---|
-| _None yet_ | | |
+| [think-well](plugins/think-well) | Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence, keep easy requests light. | [evals](plugins/think-well/evals/RESULTS.md) |
 
 ## Install
 
@@ -18,21 +18,21 @@ Inside a Claude Code session:
 
 ```
 /plugin marketplace add thaithienvanid/skills
-/plugin install <name>@thaithienvanid
+/plugin install think-well@thaithienvanid
 ```
 
 Or from your terminal:
 
 ```
 claude plugin marketplace add thaithienvanid/skills
-claude plugin install <name>@thaithienvanid
+claude plugin install think-well@thaithienvanid
 ```
 
 Either way installs at **user scope** by default: just for you, in every project. To share with your team, use **project scope** from the project folder:
 
 ```
 claude plugin marketplace add thaithienvanid/skills --scope project
-claude plugin install <name>@thaithienvanid --scope project
+claude plugin install think-well@thaithienvanid --scope project
 ```
 
 That writes the following to `.claude/settings.json`. Commit it, and Claude Code offers the same marketplace and plugins to teammates when they open the project:
@@ -42,7 +42,7 @@ That writes the following to `.claude/settings.json`. Commit it, and Claude Code
   "extraKnownMarketplaces": {
     "thaithienvanid": { "source": { "source": "github", "repo": "thaithienvanid/skills" } }
   },
-  "enabledPlugins": { "<name>@thaithienvanid": true }
+  "enabledPlugins": { "think-well@thaithienvanid": true }
 }
 ```
 
@@ -52,7 +52,7 @@ That writes the following to `.claude/settings.json`. Commit it, and Claude Code
 
 ```
 npx skills add thaithienvanid/skills                      # choose interactively
-npx skills add thaithienvanid/skills --skill <name>   # just one
+npx skills add thaithienvanid/skills --skill think-well   # just one
 npx skills add thaithienvanid/skills -g -a claude-code    # all projects, one agent
 ```
 
@@ -85,7 +85,7 @@ Or to Claude Desktop or another client's MCP config:
 }
 ```
 
-Options (after the command): `--only <name>`, `--exclude <name>`, `--skills-dir ~/my-skills` to serve your own `<name>/SKILL.md` folders too. From a clone, `python3 mcp/skills_server.py` or `node mcp/skills-server.mjs` works the same. Both servers have no dependencies and are tested to give identical answers.
+Options (after the command): `--only think-well`, `--exclude <name>`, `--skills-dir ~/my-skills` to serve your own `<name>/SKILL.md` folders too. From a clone, `python3 mcp/skills_server.py` or `node mcp/skills-server.mjs` works the same. Both servers have no dependencies and are tested to give identical answers.
 
 ### Manual
 
@@ -96,12 +96,12 @@ Options (after the command): `--only <name>`, `--exclude <name>`, `--skills-dir 
 
 | Installed with | Off | On |
 |---|---|---|
-| Marketplace | `/plugin` → Manage plugins, or `claude plugin disable <name>@thaithienvanid` | `claude plugin enable <name>@thaithienvanid` |
-| npx skills | `npx skills remove <name>` | `npx skills add thaithienvanid/skills --skill <name>` |
-| MCP | `--exclude <name>`, or `claude mcp remove skills` | remove the flag, or add the server again |
+| Marketplace | `/plugin` → Manage plugins, or `claude plugin disable think-well@thaithienvanid` | `claude plugin enable think-well@thaithienvanid` |
+| npx skills | `npx skills remove think-well` | `npx skills add thaithienvanid/skills --skill think-well` |
+| MCP | `--exclude think-well`, or `claude mcp remove skills` | remove the flag, or add the server again |
 | Manual | move the folder out of `skills/` | move it back |
 
-For a project-scope install, add `--scope project` to `enable` and `disable`. To use a skill only when you ask for it, add `disable-model-invocation: true` to its frontmatter and type `/<name>` when you want it.
+For a project-scope install, add `--scope project` to `enable` and `disable`. To use a skill only when you ask for it, add `disable-model-invocation: true` to its frontmatter and type `/think-well` when you want it.
 
 ## Layout
 
@@ -125,15 +125,15 @@ tests/                                 tests for both MCP servers
 **Claude Code** (tests triggering and content, with a no-skill baseline):
 
 ```
-claude plugin eval plugins/<name> --allow-tools Bash
+claude plugin eval plugins/think-well --allow-tools Bash
 ```
 
 **Claude API** (tests content; the skill is passed as a system prompt):
 
 ```
 pip install anthropic && export ANTHROPIC_API_KEY=...
-python tools/run_eval.py --plugin plugins/<name> --runs 3
-python tools/run_eval.py --plugin plugins/<name> --skill path/to/variant/SKILL.md
+python tools/run_eval.py --plugin plugins/think-well --runs 3
+python tools/run_eval.py --plugin plugins/think-well --skill path/to/variant/SKILL.md
 ```
 
 `run_eval.py` checks every grader statement and runs a blind pairwise comparison twice with the order swapped, so position bias cancels out.

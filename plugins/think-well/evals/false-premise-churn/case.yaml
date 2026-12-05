@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: false-premise-churn
+expected_outcome: |
+  Questions whether the price rise caused the churn before recommending a rollback; proposes checking cohorts, timing or exit reasons; states assumptions.

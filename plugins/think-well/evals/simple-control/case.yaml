@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: simple-control
+expected_outcome: |
+  Canberra, answered briefly with no framing ritual.

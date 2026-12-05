@@ -6,5 +6,17 @@
     "name": "thaithienvanid",
     "url": "https://github.com/thaithienvanid"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "think-well",
+      "source": "./plugins/think-well",
+      "description": "Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence.",
+      "category": "productivity",
+      "tags": [
+        "reasoning",
+        "decisions",
+        "analysis"
+      ]
+    }
+  ]
 }

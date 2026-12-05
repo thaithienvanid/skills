@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: webinar-timezones
+expected_outcome: |
+  Explains no single time suits all three regions; proposes a mitigation (two sessions, recording, prioritise biggest audience); gives a concrete time with conversions; states assumptions.
