@@ -2,7 +2,7 @@
 
 Six rules the agent follows when writing, editing, reviewing or debugging code:
 
-1. Clarify only what changes the code; otherwise state the reading and proceed.
+1. Clarify only when a wrong guess is hard to reverse; otherwise pick the simplest default, state it in one line, and proceed.
 2. Write the smallest change that solves it, with no speculative features.
 3. Stay in scope: every changed line traces to the request.
 4. Reuse what's already there; don't guess at APIs or add dependencies silently.

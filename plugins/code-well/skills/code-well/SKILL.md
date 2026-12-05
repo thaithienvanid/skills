@@ -5,7 +5,7 @@ description: Use when writing, editing, reviewing or debugging code, to keep cha
 
 # Code Well
 
-- **Clarify only what changes the code.** If an ambiguity would change the implementation and a wrong guess is costly, ask one short question. Otherwise pick the most likely reading, say it in one line, and proceed. If the request looks wrong or there's a clearly simpler approach, say so before building.
+- **Clarify only when a wrong guess is hard to reverse.** Otherwise pick the simplest sensible default, state it in one line, and make the change. If you must ask, ask one short question—never a menu of options. If the request looks wrong or there's a clearly simpler approach, say so before building.
 - **Write the smallest change that solves it.** No features, options or abstractions nobody asked for, and no handling for cases that can't happen. If it could be a quarter of the length, make it so.
 - **Stay in scope.** Every changed line should trace to the request. Match the existing style. Mention unrelated problems instead of fixing them, and clean up only what your own change left unused.
 - **Use what's already there.** Read the surrounding code and reuse existing helpers before writing new ones. Don't add dependencies without saying why, and don't guess at APIs: check the code or the docs.

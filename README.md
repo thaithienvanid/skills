@@ -152,6 +152,7 @@ mcp/skills_server.py                   skills-over-MCP server (Python; uvx)
 mcp/skills-server.mjs                  the same server in Node (npx, bunx)
 pyproject.toml, package.json           make the repo runnable with uvx / npx / bunx
 tools/run_eval.py                      A/B eval runner for the Claude API
+tools/run_agy_eval.py                  live A/B eval runner for Antigravity CLI (`agy`)
 tests/                                 tests for both MCP servers and plugin manifests
 ```
 
@@ -172,7 +173,14 @@ python tools/run_eval.py --plugin plugins/think-well --runs 3
 python tools/run_eval.py --plugin plugins/think-well --skill path/to/variant/SKILL.md
 ```
 
-`run_eval.py` checks every grader statement and runs a blind pairwise comparison twice with the order swapped, so position bias cancels out.
+**Antigravity CLI** (tests automatic plugin triggering, real file edits and diffs via `agy -p`):
+
+```
+python3 tools/run_agy_eval.py --plugin plugins/think-well
+python3 tools/run_agy_eval.py --plugin plugins/code-well --model gemini-4-neon-medium
+```
+
+Both runners check every grader statement and run a blind pairwise comparison twice with the order swapped, so position bias cancels out.
 
 ## Adding a skill
 

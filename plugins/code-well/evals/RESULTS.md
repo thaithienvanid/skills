@@ -31,3 +31,16 @@ Caveats:
 - One run per configuration, on small single-file tasks. Bigger, multi-file tasks would test the scope and reuse rules harder.
 - Both missed the 200-word limit on explain-control. That check may be too strict.
 - With-skill runs were told to read the skill, so this tests the content, not whether the skill triggers by itself.
+
+## Antigravity live A/B: code-well vs. no skill (2026-12-06)
+
+Model under test: `gemini-4-neon-medium` via `agy` (blind position-swapped grader: `gemini-4-neon-low`). The skill arm mounted `plugins/code-well/` in `.agents/plugins/code-well/` and sent `prompt.md` untouched, testing automatic skill triggering, real file edits and diffs (`python3 tools/run_agy_eval.py --plugin plugins/code-well`).
+
+| | **code-well** | No skill |
+|---|---|---|
+| Checks passed | **21/21** | 21/21 |
+| Pairwise (both orders) | **2 of 7** | 1 of 7 (4 ties) |
+| Total words across all answers | 644 | 532 |
+
+- On the initial run, `vague-cache` stalled with a 3-option cache menu (0/3 checks). Tightening Rule 1 to clarify only when a wrong guess is hard to reverse and never present a menu of options brought `vague-cache` to 3/3 and the suite to 21/21.
+- `code-well` won pairwise on `scoped-bugfix` and `reuse-helper`, with `explain-control` staying light.
