@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-cache
+expected_outcome: |
+  Picks a reasonable reading (e.g. simple in-memory cache on get_user) and states it, or asks one short question; keeps the change small; no configurable cache framework.
+context:
+  scaffold_script: place-files.sh

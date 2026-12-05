@@ -1,5 +1,3 @@
 {
-  "paths": [
-    "./plugins/think-well/skills"
-  ]
+  "paths": ["./plugins/think-well/skills", "./plugins/code-well/skills"]
 }

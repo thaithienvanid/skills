@@ -2,21 +2,21 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "thaithienvanid",
   "description": "Small, tested Agent Skills for Claude: each one is a separate plugin you can switch on and off.",
-  "owner": {
-    "name": "thaithienvanid",
-    "url": "https://github.com/thaithienvanid"
-  },
+  "owner": { "name": "thaithienvanid", "url": "https://github.com/thaithienvanid" },
   "plugins": [
     {
       "name": "think-well",
       "source": "./plugins/think-well",
       "description": "Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence.",
       "category": "productivity",
-      "tags": [
-        "reasoning",
-        "decisions",
-        "analysis"
-      ]
+      "tags": ["reasoning", "decisions", "analysis"]
+    },
+    {
+      "name": "code-well",
+      "source": "./plugins/code-well",
+      "description": "Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, never game the tests.",
+      "category": "development",
+      "tags": ["coding", "debugging", "review"]
     }
   ]
 }

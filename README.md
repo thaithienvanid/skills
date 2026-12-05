@@ -7,6 +7,7 @@ Small, tested [Agent Skills](https://agentskills.io) for Claude and other agents
 | Skill | What it does | Results |
 |---|---|---|
 | [think-well](plugins/think-well) | Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence, keep easy requests light. | [evals](plugins/think-well/evals/RESULTS.md) |
+| [code-well](plugins/code-well) | Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, reuse what exists, never game the tests. | [evals](plugins/code-well/evals/RESULTS.md) |
 
 ## Install
 
@@ -19,6 +20,7 @@ Inside a Claude Code session:
 ```
 /plugin marketplace add thaithienvanid/skills
 /plugin install think-well@thaithienvanid
+/plugin install code-well@thaithienvanid
 ```
 
 Or from your terminal:
@@ -26,6 +28,7 @@ Or from your terminal:
 ```
 claude plugin marketplace add thaithienvanid/skills
 claude plugin install think-well@thaithienvanid
+claude plugin install code-well@thaithienvanid
 ```
 
 Either way installs at **user scope** by default: just for you, in every project. To share with your team, use **project scope** from the project folder:
@@ -85,7 +88,7 @@ Or to Claude Desktop or another client's MCP config:
 }
 ```
 
-Options (after the command): `--only think-well`, `--exclude <name>`, `--skills-dir ~/my-skills` to serve your own `<name>/SKILL.md` folders too. From a clone, `python3 mcp/skills_server.py` or `node mcp/skills-server.mjs` works the same. Both servers have no dependencies and are tested to give identical answers.
+Options (after the command): `--only think-well`, `--exclude code-well`, `--skills-dir ~/my-skills` to serve your own `<name>/SKILL.md` folders too. From a clone, `python3 mcp/skills_server.py` or `node mcp/skills-server.mjs` works the same. Both servers have no dependencies and are tested to give identical answers.
 
 ### Manual
 
@@ -126,6 +129,7 @@ tests/                                 tests for both MCP servers
 
 ```
 claude plugin eval plugins/think-well --allow-tools Bash
+claude plugin eval plugins/code-well --allow-tools Write,Edit,Bash --scaffold
 ```
 
 **Claude API** (tests content; the skill is passed as a system prompt):
