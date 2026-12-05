@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thaithienvanid-skills"
+version = "1.0.0"
+description = "Agent Skills for Claude and other agents, served over MCP (Skills extension, SEP-2640)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["mcp", "agent-skills", "claude", "skills"]
+
+[project.scripts]
+skills-mcp = "skills_mcp:main"
+
+[project.urls]
+Repository = "https://github.com/thaithienvanid/skills"
+
+# The installed package is mcp/skills_server.py plus the plugins/ folder, so uvx
+# serves the same skills as the repo with nothing extra to keep in sync.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"mcp/skills_server.py" = "skills_mcp/__init__.py"
+"plugins" = "skills_mcp/plugins"

@@ -1,0 +1,30 @@
+{
+  "name": "thaithienvanid-skills",
+  "version": "1.0.0",
+  "description": "Agent Skills for Claude and other agents, served over MCP (Skills extension, SEP-2640).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "skills-mcp": "mcp/skills-server.mjs"
+  },
+  "files": [
+    "mcp/skills-server.mjs",
+    "plugins/*/skills/**"
+  ],
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thaithienvanid/skills.git"
+  },
+  "keywords": [
+    "mcp",
+    "agent-skills",
+    "claude",
+    "skills"
+  ]
+}

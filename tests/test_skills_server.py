@@ -1,0 +1,170 @@
+"""End-to-end tests for the skills MCP servers: run each over stdio like an MCP client would.
+
+The same checks run against mcp/skills_server.py (Python, used by uvx) and
+mcp/skills-server.mjs (Node, used by npx and bunx); a runtime that isn't
+installed is skipped.
+
+Run: python3 -m unittest discover -s tests
+"""
+
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+MCP_DIR = Path(__file__).resolve().parent.parent / "mcp"
+RUNTIMES = {
+    "python": [sys.executable, str(MCP_DIR / "skills_server.py")],
+    "node": ["node", str(MCP_DIR / "skills-server.mjs")],
+    "bun": ["bun", str(MCP_DIR / "skills-server.mjs")],
+}
+
+
+def make_repo(tmp):
+    skill = Path(tmp) / "plugins" / "demo" / "skills" / "demo-skill"
+    (skill / "references").mkdir(parents=True)
+    (skill / "SKILL.md").write_text('---\nname: demo-skill\ndescription: "Use for demos: testing the server."\n---\n\nSee references/guide.md.\n')
+    (skill / "references" / "guide.md").write_text("# Guide\n")
+    bad = Path(tmp) / "skills" / "Wrong_Name"
+    bad.mkdir(parents=True)
+    (bad / "SKILL.md").write_text("---\nname: other\ndescription: mismatched\n---\n")
+    return skill
+
+
+class Client:
+    def __init__(self, cmd, *args):
+        self.p = subprocess.Popen([*cmd, *args], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.n = 0
+
+    def call(self, method, params=None):
+        self.n += 1
+        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": self.n, "method": method, "params": params or {}}) + "\n")
+        self.p.stdin.flush()
+        return json.loads(self.p.stdout.readline())
+
+    def notify(self, method):
+        self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": method}) + "\n")
+        self.p.stdin.flush()
+
+    def close(self):
+        self.p.stdin.close()
+        self.p.wait(timeout=5)
+        self.p.stdout.close()
+        self.p.stderr.close()
+
+
+class Base(unittest.TestCase):
+    runtime = None
+
+    @classmethod
+    def setUpClass(cls):
+        if cls.runtime is None:
+            raise unittest.SkipTest("base class")
+        if not shutil.which(RUNTIMES[cls.runtime][0]):
+            raise unittest.SkipTest(f"{cls.runtime} not installed")
+        cls.cmd = RUNTIMES[cls.runtime]
+
+
+class ServerChecks:
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.skill = make_repo(self.tmp.name)
+        self.c = Client(self.cmd, "--root", self.tmp.name)
+        init = self.c.call("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}})
+        self.init = init["result"]
+        self.c.notify("notifications/initialized")
+
+    def tearDown(self):
+        self.c.close()
+        self.tmp.cleanup()
+
+    def test_initialize_declares_extension_and_resources(self):
+        caps = self.init["capabilities"]
+        self.assertIn("io.modelcontextprotocol/skills", caps["extensions"])
+        self.assertIn("resources", caps)
+        self.assertIn("skill://demo-skill/SKILL.md", self.init["instructions"])
+
+    def test_skills_list_has_digests_and_skips_invalid(self):
+        skills = self.c.call("skills/list")["result"]["skills"]
+        self.assertEqual([s["uri"] for s in skills], ["skill://demo-skill/SKILL.md"])
+        entry = skills[0]
+        self.assertEqual(entry["frontmatter"]["description"], "Use for demos: testing the server.")
+        by_uri = {r["uri"]: r for r in entry["resources"]}
+        self.assertEqual(set(by_uri), {"skill://demo-skill/SKILL.md", "skill://demo-skill/references/guide.md"})
+        raw = (self.skill / "SKILL.md").read_bytes()
+        self.assertEqual(by_uri["skill://demo-skill/SKILL.md"]["digest"], "sha256:" + hashlib.sha256(raw).hexdigest())
+        self.assertEqual(by_uri["skill://demo-skill/SKILL.md"]["size"], len(raw))
+
+    def test_skills_get_and_unknown(self):
+        ok = self.c.call("skills/get", {"uri": "skill://demo-skill/SKILL.md"})
+        self.assertEqual(ok["result"]["skill"]["frontmatter"]["name"], "demo-skill")
+        bad = self.c.call("skills/get", {"uri": "skill://nope/SKILL.md"})
+        self.assertEqual(bad["error"]["code"], -32602)
+
+    def test_resources_read_matches_file(self):
+        res = self.c.call("resources/read", {"uri": "skill://demo-skill/references/guide.md"})["result"]
+        self.assertEqual(res["contents"][0]["text"], "# Guide\n")
+        self.assertEqual(res["contents"][0]["mimeType"], "text/markdown")
+        self.assertEqual(self.c.call("resources/read", {"uri": "skill://demo-skill/../x"})["error"]["code"], -32602)
+
+    def test_tools_fallback(self):
+        names = [t["name"] for t in self.c.call("tools/list")["result"]["tools"]]
+        self.assertEqual(names, ["list_skills", "get_skill"])
+        listed = self.c.call("tools/call", {"name": "list_skills", "arguments": {}})["result"]
+        self.assertIn("demo-skill", listed["content"][0]["text"])
+        got = self.c.call("tools/call", {"name": "get_skill", "arguments": {"name": "demo-skill"}})["result"]
+        self.assertIn("See references/guide.md.", got["content"][0]["text"])
+        sub = self.c.call("tools/call", {"name": "get_skill", "arguments": {"name": "demo-skill", "file": "references/guide.md"}})["result"]
+        self.assertEqual(sub["content"][0]["text"], "# Guide\n")
+        missing = self.c.call("tools/call", {"name": "get_skill", "arguments": {"name": "zzz"}})["result"]
+        self.assertTrue(missing["isError"])
+
+    def test_unknown_method(self):
+        self.assertEqual(self.c.call("bogus/method")["error"]["code"], -32601)
+
+
+    def test_exclude_hides_skill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_repo(tmp)
+            c = Client(self.cmd, "--root", tmp, "--exclude", "demo-skill")
+            c.call("initialize", {"protocolVersion": "2025-06-18"})
+            self.assertEqual(c.call("skills/list")["result"]["skills"], [])
+            c.close()
+
+
+class PythonServerTest(ServerChecks, Base):
+    runtime = "python"
+
+
+class NodeServerTest(ServerChecks, Base):
+    runtime = "node"
+
+
+class BunServerTest(ServerChecks, Base):
+    runtime = "bun"
+
+
+class SameOutputTest(unittest.TestCase):
+    """Both implementations must answer skills/list identically."""
+
+    def test_python_and_node_agree(self):
+        if not shutil.which("node"):
+            self.skipTest("node not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            make_repo(tmp)
+            out = []
+            for rt in ("python", "node"):
+                c = Client(RUNTIMES[rt], "--root", tmp)
+                c.call("initialize", {"protocolVersion": "2025-06-18"})
+                out.append((c.call("skills/list")["result"], c.call("resources/list")["result"], c.call("tools/list")["result"]))
+                c.close()
+            self.assertEqual(out[0], out[1])
+
+
+if __name__ == "__main__":
+    unittest.main()

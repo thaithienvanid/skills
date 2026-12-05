@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "thaithienvanid",
+  "description": "Small, tested Agent Skills for Claude: each one is a separate plugin you can switch on and off.",
+  "owner": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "plugins": []
+}

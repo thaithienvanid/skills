@@ -1,6 +1,149 @@
 # Skills
 
-A collection of [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for Claude: folders of instructions that Claude loads when a task matches the skill's description.
+Small, tested [Agent Skills](https://agentskills.io) for Claude and other agents. Each skill is a separate plugin, so you can install, update and switch each one on or off independently. Every skill ships with blind A/B evals against no skill.
+
+## Skills
+
+| Skill | What it does | Results |
+|---|---|---|
+| _None yet_ | | |
+
+## Install
+
+Pick whichever fits your setup. All four serve the same `SKILL.md` files.
+
+### Claude Code plugin marketplace
+
+Inside a Claude Code session:
+
+```
+/plugin marketplace add thaithienvanid/skills
+/plugin install <name>@thaithienvanid
+```
+
+Or from your terminal:
+
+```
+claude plugin marketplace add thaithienvanid/skills
+claude plugin install <name>@thaithienvanid
+```
+
+Either way installs at **user scope** by default: just for you, in every project. To share with your team, use **project scope** from the project folder:
+
+```
+claude plugin marketplace add thaithienvanid/skills --scope project
+claude plugin install <name>@thaithienvanid --scope project
+```
+
+That writes the following to `.claude/settings.json`. Commit it, and Claude Code offers the same marketplace and plugins to teammates when they open the project:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "thaithienvanid": { "source": { "source": "github", "repo": "thaithienvanid/skills" } }
+  },
+  "enabledPlugins": { "<name>@thaithienvanid": true }
+}
+```
+
+`--scope local` is the same, but only for you in this project (`.claude/settings.local.json`, not committed).
+
+### npx skills (Claude Code, Cursor, Codex, OpenCode and other agents)
+
+```
+npx skills add thaithienvanid/skills                      # choose interactively
+npx skills add thaithienvanid/skills --skill <name>   # just one
+npx skills add thaithienvanid/skills -g -a claude-code    # all projects, one agent
+```
+
+### MCP (any MCP client)
+
+The repo is also an MCP server, implementing the [Skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (SEP-2640): each file is a `skill://<name>/<path>` resource, and `skills/list` and `skills/get` return frontmatter and SHA-256 digests. For clients that don't read MCP resources yet, it also offers `list_skills` and `get_skill` tools. Run it straight from GitHub with whichever runtime you have, with no clone or install step:
+
+| Runtime | Command |
+|---|---|
+| uv (Python) | `uvx --from git+https://github.com/thaithienvanid/skills skills-mcp` |
+| Node | `npx -y github:thaithienvanid/skills` |
+| Bun | `bunx github:thaithienvanid/skills` |
+
+Add it to Claude Code:
+
+```
+claude mcp add skills -- uvx --from git+https://github.com/thaithienvanid/skills skills-mcp
+claude mcp add skills -- npx -y github:thaithienvanid/skills
+```
+
+`claude mcp add` defaults to **local scope** (you, this project). Add `--scope user` for all your projects, or `--scope project` to write a `.mcp.json` your team can commit.
+
+Or to Claude Desktop or another client's MCP config:
+
+```json
+{
+  "mcpServers": {
+    "skills": { "command": "npx", "args": ["-y", "github:thaithienvanid/skills"] }
+  }
+}
+```
+
+Options (after the command): `--only <name>`, `--exclude <name>`, `--skills-dir ~/my-skills` to serve your own `<name>/SKILL.md` folders too. From a clone, `python3 mcp/skills_server.py` or `node mcp/skills-server.mjs` works the same. Both servers have no dependencies and are tested to give identical answers.
+
+### Manual
+
+- **Claude Code:** copy `plugins/<name>/skills/<name>/` to `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+- **Claude apps:** zip `plugins/<name>/skills/<name>/` and upload it as a skill in settings, where your plan allows.
+
+## Turning skills on and off
+
+| Installed with | Off | On |
+|---|---|---|
+| Marketplace | `/plugin` → Manage plugins, or `claude plugin disable <name>@thaithienvanid` | `claude plugin enable <name>@thaithienvanid` |
+| npx skills | `npx skills remove <name>` | `npx skills add thaithienvanid/skills --skill <name>` |
+| MCP | `--exclude <name>`, or `claude mcp remove skills` | remove the flag, or add the server again |
+| Manual | move the folder out of `skills/` | move it back |
+
+For a project-scope install, add `--scope project` to `enable` and `disable`. To use a skill only when you ask for it, add `disable-model-invocation: true` to its frontmatter and type `/<name>` when you want it.
+
+## Layout
+
+```
+.claude-plugin/marketplace.json        Claude Code marketplace (npx skills reads it too)
+skills.sh.json                         where npx skills looks
+plugins/<name>/
+  .claude-plugin/plugin.json
+  skills/<name>/SKILL.md               the skill itself (the only file agents install)
+  evals/<case>/                        test cases, in the layout `claude plugin eval` reads
+  evals/RESULTS.md                     benchmark history
+mcp/skills_server.py                   skills-over-MCP server (Python; uvx)
+mcp/skills-server.mjs                  the same server in Node (npx, bunx)
+pyproject.toml, package.json           make the repo runnable with uvx / npx / bunx
+tools/run_eval.py                      A/B eval runner for the Claude API
+tests/                                 tests for both MCP servers
+```
+
+## Evaluating a skill
+
+**Claude Code** (tests triggering and content, with a no-skill baseline):
+
+```
+claude plugin eval plugins/<name> --allow-tools Bash
+```
+
+**Claude API** (tests content; the skill is passed as a system prompt):
+
+```
+pip install anthropic && export ANTHROPIC_API_KEY=...
+python tools/run_eval.py --plugin plugins/<name> --runs 3
+python tools/run_eval.py --plugin plugins/<name> --skill path/to/variant/SKILL.md
+```
+
+`run_eval.py` checks every grader statement and runs a blind pairwise comparison twice with the order swapped, so position bias cancels out.
+
+## Adding a skill
+
+1. Create `plugins/<name>/skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus `plugins/<name>/.claude-plugin/plugin.json` and a short `README.md`.
+2. Add the plugin to `.claude-plugin/marketplace.json` and its `skills/` folder to `skills.sh.json`.
+3. Write cases in `plugins/<name>/evals/`, including at least one control the skill should leave alone, and record results in `evals/RESULTS.md`.
+4. Run `claude plugin validate .` and `python3 -m unittest discover -s tests`. The MCP servers pick up the new skill automatically.
 
 ## License
 

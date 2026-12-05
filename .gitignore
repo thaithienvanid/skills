@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Eval output
+plugins/*/evals/results/
+*-workspace/
+
+# OS
+.DS_Store
