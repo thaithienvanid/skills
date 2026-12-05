@@ -1,6 +1,6 @@
 # Skills
 
-Small, tested [Agent Skills](https://agentskills.io) for Claude and other agents. Each skill is a separate plugin, so you can install, update and switch each one on or off independently. Every skill ships with blind A/B evals against no skill.
+Small, tested [Agent Skills](https://agentskills.io) for Claude, Antigravity and other agents. Each skill is a separate plugin, so you can install, update and switch each one on or off independently. Every skill ships with blind A/B evals against no skill.
 
 ## Skills
 
@@ -11,7 +11,7 @@ Small, tested [Agent Skills](https://agentskills.io) for Claude and other agents
 
 ## Install
 
-Pick whichever fits your setup. All four serve the same `SKILL.md` files.
+Pick whichever fits your setup. All of them serve the same `SKILL.md` files.
 
 ### Claude Code plugin marketplace
 
@@ -51,12 +51,34 @@ That writes the following to `.claude/settings.json`. Commit it, and Claude Code
 
 `--scope local` is the same, but only for you in this project (`.claude/settings.local.json`, not committed).
 
-### npx skills (Claude Code, Cursor, Codex, OpenCode and other agents)
+### Antigravity (CLI, App and IDE)
+
+Each plugin ships a native `.antigravity-plugin/plugin.json` manifest. From a local clone:
+
+```
+agy plugin install ./plugins/think-well
+agy plugin install ./plugins/code-well
+```
+
+Or register the clone's `plugins/` folder once in `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (project) so Antigravity discovers every plugin in this repo automatically:
+
+```json
+{
+  "entries": [
+    { "path": "~/skills/plugins" }
+  ]
+}
+```
+
+Use `include_only` or `exclude` inside the entry to pick a subset. You can also copy `plugins/<name>/` directly into `~/.gemini/config/plugins/` (global) or `.agents/plugins/` (workspace).
+
+### npx skills (Claude Code, Antigravity, Cursor, Codex, OpenCode and other agents)
 
 ```
 npx skills add thaithienvanid/skills                      # choose interactively
 npx skills add thaithienvanid/skills --skill think-well   # just one
-npx skills add thaithienvanid/skills -g -a claude-code    # all projects, one agent
+npx skills add thaithienvanid/skills -g -a antigravity    # all projects, Antigravity
+npx skills add thaithienvanid/skills -g -a claude-code    # all projects, Claude Code
 ```
 
 ### MCP (any MCP client)
@@ -78,7 +100,14 @@ claude mcp add skills -- npx -y github:thaithienvanid/skills
 
 `claude mcp add` defaults to **local scope** (you, this project). Add `--scope user` for all your projects, or `--scope project` to write a `.mcp.json` your team can commit.
 
-Or to Claude Desktop or another client's MCP config:
+Add it to Antigravity:
+
+```
+agy mcp add skills -- uvx --from git+https://github.com/thaithienvanid/skills skills-mcp
+agy mcp add skills -- npx -y github:thaithienvanid/skills
+```
+
+Or to Antigravity (`~/.gemini/config/mcp_config.json`), Claude Desktop or another client's MCP config:
 
 ```json
 {
@@ -93,18 +122,20 @@ Options (after the command): `--only think-well`, `--exclude code-well`, `--skil
 ### Manual
 
 - **Claude Code:** copy `plugins/<name>/skills/<name>/` to `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+- **Antigravity:** copy `plugins/<name>/skills/<name>/` to `~/.gemini/config/skills/` (all projects) or `.agents/skills/` (one project), or copy the full `plugins/<name>/` folder to `~/.gemini/config/plugins/` or `.agents/plugins/`.
 - **Claude apps:** zip `plugins/<name>/skills/<name>/` and upload it as a skill in settings, where your plan allows.
 
 ## Turning skills on and off
 
 | Installed with | Off | On |
 |---|---|---|
-| Marketplace | `/plugin` → Manage plugins, or `claude plugin disable think-well@thaithienvanid` | `claude plugin enable think-well@thaithienvanid` |
+| Claude Marketplace | `/plugin` → Manage plugins, or `claude plugin disable think-well@thaithienvanid` | `claude plugin enable think-well@thaithienvanid` |
+| Antigravity plugin | `/plugin` → Installed, or `agy plugin disable think-well` | `agy plugin enable think-well` |
 | npx skills | `npx skills remove think-well` | `npx skills add thaithienvanid/skills --skill think-well` |
-| MCP | `--exclude think-well`, or `claude mcp remove skills` | remove the flag, or add the server again |
+| MCP | `--exclude think-well`, `claude mcp remove skills`, or `agy mcp disable skills` | remove the flag, add the server again, or `agy mcp enable skills` |
 | Manual | move the folder out of `skills/` | move it back |
 
-For a project-scope install, add `--scope project` to `enable` and `disable`. To use a skill only when you ask for it, add `disable-model-invocation: true` to its frontmatter and type `/think-well` when you want it.
+For a Claude Code project-scope install, add `--scope project` to `enable` and `disable`. To use a skill only when you ask for it, add `disable-model-invocation: true` to its frontmatter and type `/think-well` when you want it.
 
 ## Layout
 
@@ -113,6 +144,7 @@ For a project-scope install, add `--scope project` to `enable` and `disable`. To
 skills.sh.json                         where npx skills looks
 plugins/<name>/
   .claude-plugin/plugin.json
+  .antigravity-plugin/plugin.json
   skills/<name>/SKILL.md               the skill itself (the only file agents install)
   evals/<case>/                        test cases, in the layout `claude plugin eval` reads
   evals/RESULTS.md                     benchmark history
@@ -120,7 +152,7 @@ mcp/skills_server.py                   skills-over-MCP server (Python; uvx)
 mcp/skills-server.mjs                  the same server in Node (npx, bunx)
 pyproject.toml, package.json           make the repo runnable with uvx / npx / bunx
 tools/run_eval.py                      A/B eval runner for the Claude API
-tests/                                 tests for both MCP servers
+tests/                                 tests for both MCP servers and plugin manifests
 ```
 
 ## Evaluating a skill
@@ -144,10 +176,10 @@ python tools/run_eval.py --plugin plugins/think-well --skill path/to/variant/SKI
 
 ## Adding a skill
 
-1. Create `plugins/<name>/skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus `plugins/<name>/.claude-plugin/plugin.json` and a short `README.md`.
+1. Create `plugins/<name>/skills/<name>/SKILL.md` with `name` and `description` frontmatter, plus `plugins/<name>/.claude-plugin/plugin.json`, `plugins/<name>/.antigravity-plugin/plugin.json` and a short `README.md`.
 2. Add the plugin to `.claude-plugin/marketplace.json` and its `skills/` folder to `skills.sh.json`.
 3. Write cases in `plugins/<name>/evals/`, including at least one control the skill should leave alone, and record results in `evals/RESULTS.md`.
-4. Run `claude plugin validate .` and `python3 -m unittest discover -s tests`. The MCP servers pick up the new skill automatically.
+4. Run `claude plugin validate .`, `agy plugin validate --strict plugins/<name>` and `python3 -m unittest discover -s tests`. The MCP servers pick up the new skill automatically.
 
 ## License
 

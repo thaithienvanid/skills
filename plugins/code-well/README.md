@@ -1,6 +1,6 @@
 # code-well
 
-Six rules Claude follows when writing, editing, reviewing or debugging code:
+Six rules the agent follows when writing, editing, reviewing or debugging code:
 
 1. Clarify only what changes the code; otherwise state the reading and proceed.
 2. Write the smallest change that solves it, with no speculative features.
@@ -13,8 +13,16 @@ In a blind test against no skill it passed more checks (20/21 vs 17/21) and rank
 
 ## Install
 
+Claude Code:
+
 ```
 /plugin install code-well --marketplace thaithienvanid/skills
+```
+
+Antigravity (from a clone):
+
+```
+agy plugin install ./plugins/code-well
 ```
 
 Other ways to install (npx skills, MCP, manual copy) are in the [repository README](../../README.md).

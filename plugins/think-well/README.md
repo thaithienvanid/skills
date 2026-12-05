@@ -1,6 +1,6 @@
 # think-well
 
-Five rules Claude follows on hard, ambiguous or high-stakes requests (decisions with trade-offs, plans, analysis, claims to evaluate):
+Five rules the agent follows on hard, ambiguous or high-stakes requests (decisions with trade-offs, plans, analysis, claims to evaluate):
 
 1. If the premise or plan looks wrong or risky, say so first, then help with the goal behind it.
 2. Don't invent missing facts: ask, use placeholders, or label the assumption.
@@ -12,8 +12,16 @@ It deliberately doesn't script how the model reasons, so it stays useful as mode
 
 ## Install
 
+Claude Code:
+
 ```
 /plugin install think-well --marketplace thaithienvanid/skills
+```
+
+Antigravity (from a clone):
+
+```
+agy plugin install ./plugins/think-well
 ```
 
 Other ways to install (npx skills, MCP, manual copy) are in the [repository README](../../README.md).
