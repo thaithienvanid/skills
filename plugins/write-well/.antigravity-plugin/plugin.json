@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "write-well",
+  "displayName": "Write Well",
+  "version": "1.0.0",
+  "description": "Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader.",
+  "suggestedPrompts": [
+    "Explain my test results in words I can understand and tell me what to ask my doctor",
+    "Rewrite this policy paragraph in plain language without losing any conditions",
+    "Write setup instructions a new teammate can follow without asking questions"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/write-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "plain-language",
+    "iso-24495",
+    "communication"
+  ]
+}
