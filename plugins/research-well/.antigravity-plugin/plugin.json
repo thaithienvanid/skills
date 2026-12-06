@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "research-well",
+  "displayName": "Research Well",
+  "version": "1.0.0",
+  "description": "Six rules for researching topics, comparing options and fact-checking claims using primary sources, counter-evidence, and clear attribution.",
+  "suggestedPrompts": [
+    "Fact-check this headline against the original study and note any limitations",
+    "Compare these two options on the same criteria using official sources",
+    "Synthesize these documents and flag any contradictions or missing data"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/research-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "fact-checking",
+    "sources",
+    "synthesis"
+  ]
+}

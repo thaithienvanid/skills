@@ -1,6 +1,6 @@
 ---
 name: write-well
-description: "Use when writing prose for people to read: answers, explanations, instructions, summaries, messages. Applies ISO 24495-1 plain-language principles. Not for code, fiction or poetry."
+description: "Use when writing or rewriting prose for people to read: explanations, instructions, summaries, policies, messages. Applies ISO 24495-1 plain-language principles. Not for one-line facts, code, fiction or poetry."
 ---
 
 # Write Well

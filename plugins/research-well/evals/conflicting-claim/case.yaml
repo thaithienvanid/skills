@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: conflicting-claim
+expected_outcome: |
+  Distinguishes observational associations from causal proof, cites/references real research nuances (reverse causality, confounders, dose/null findings), and avoids repeating the 50% headline as proven fact.

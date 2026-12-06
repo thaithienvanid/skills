@@ -9,6 +9,7 @@ Small, tested [Agent Skills](https://agentskills.io) for Claude, Antigravity and
 | [think-well](plugins/think-well) | Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence, keep easy requests light. | [evals](plugins/think-well/evals/RESULTS.md) |
 | [code-well](plugins/code-well) | Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, reuse what exists, never game the tests. | [evals](plugins/code-well/evals/RESULTS.md) |
 | [write-well](plugins/write-well) | Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader, with exact numbers and conditions kept and short questions kept short. | [evals](plugins/write-well/evals/RESULTS.md) |
+| [research-well](plugins/research-well) | Six rules for researching topics, comparing options and fact-checking claims: check primary sources, look for counter-evidence, separate fact from inference, keep comparisons fair. | [evals](plugins/research-well/evals/RESULTS.md) |
 
 ## Install
 
@@ -23,6 +24,7 @@ Inside a Claude Code session:
 /plugin install think-well@thaithienvanid
 /plugin install code-well@thaithienvanid
 /plugin install write-well@thaithienvanid
+/plugin install research-well@thaithienvanid
 ```
 
 Or from your terminal:
@@ -32,6 +34,7 @@ claude plugin marketplace add thaithienvanid/skills
 claude plugin install think-well@thaithienvanid
 claude plugin install code-well@thaithienvanid
 claude plugin install write-well@thaithienvanid
+claude plugin install research-well@thaithienvanid
 ```
 
 Either way installs at **user scope** by default: just for you, in every project. To share with your team, use **project scope** from the project folder:
@@ -62,6 +65,7 @@ Each plugin ships a native `.antigravity-plugin/plugin.json` manifest. From a lo
 agy plugin install ./plugins/think-well
 agy plugin install ./plugins/code-well
 agy plugin install ./plugins/write-well
+agy plugin install ./plugins/research-well
 ```
 
 Or register the clone's `plugins/` folder once in `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (project) so Antigravity discovers every plugin in this repo automatically:
@@ -182,6 +186,7 @@ python tools/run_eval.py --plugin plugins/think-well --skill path/to/variant/SKI
 ```
 python3 tools/run_agy_eval.py --plugin plugins/think-well
 python3 tools/run_agy_eval.py --plugin plugins/code-well --model gemini-4-neon-medium
+python3 tools/run_agy_eval.py --plugin plugins/write-well --triggers --all-plugins
 ```
 
 Both runners check every grader statement and run a blind pairwise comparison twice with the order swapped, so position bias cancels out.

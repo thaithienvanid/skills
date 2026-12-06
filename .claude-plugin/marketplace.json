@@ -24,6 +24,13 @@
       "description": "Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader.",
       "category": "productivity",
       "tags": ["writing", "plain-language", "communication"]
+    },
+    {
+      "name": "research-well",
+      "source": "./plugins/research-well",
+      "description": "Six rules for researching topics, comparing options and fact-checking claims: check primary sources, look for counter-evidence, separate fact from inference, keep comparisons fair.",
+      "category": "productivity",
+      "tags": ["research", "fact-checking", "sources", "synthesis"]
     }
   ]
 }

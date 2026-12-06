@@ -15,8 +15,10 @@ position-swapped blind pairwise comparison.
 Usage:
     python3 tools/run_agy_eval.py --plugin plugins/code-well
     python3 tools/run_agy_eval.py --plugin plugins/think-well --model gemini-4-neon-medium
+    python3 tools/run_agy_eval.py --plugin plugins/write-well --triggers
 
-Writes <plugin>/evals/results/agy-results.json (git-ignored) and prints a summary.
+Writes <plugin>/evals/results/agy-results.json (or agy-trigger-results.json)
+(git-ignored) and prints a summary.
 """
 
 import argparse
@@ -191,6 +193,81 @@ def eval_case(plugin, case, run_idx, args):
     return row
 
 
+def run_agy_trigger(query, cwd, model, timeout=120):
+    cmd = ["agy", "--model", model, "--dangerously-skip-permissions", "--output-format", "stream-json", "-p", query.replace("\x00", "")]
+    t0 = time.monotonic()
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    elapsed = round(time.monotonic() - t0, 1)
+    if r.returncode != 0:
+        raise RuntimeError(f"agy exited {r.returncode}: {(r.stderr or r.stdout).strip()[:400]}")
+    activated = []
+    for line in r.stdout.splitlines():
+        m = re.search(r"/skills/([a-z0-9-]+)/SKILL\.md", line)
+        if m and m.group(1) not in activated:
+            activated.append(m.group(1))
+    return activated, elapsed
+
+
+def eval_triggers(plugin, args):
+    trig_path = plugin / "evals" / "trigger-eval.json"
+    if not trig_path.is_file():
+        raise SystemExit(f"No trigger-eval.json found at {trig_path}")
+    items = json.loads(trig_path.read_text(encoding="utf-8"))
+    if args.limit:
+        # Keep balanced positive + negative slice when limiting
+        pos = [x for x in items if x["should_trigger"]][: args.limit // 2]
+        neg = [x for x in items if not x["should_trigger"]][: args.limit - len(pos)]
+        items = pos + neg
+
+    plugins_to_mount = [p for p in sorted((ROOT / "plugins").iterdir()) if p.is_dir()] if args.all_plugins else [plugin]
+
+    def run_one(idx, item):
+        with tempfile.TemporaryDirectory(prefix=f"agy-trig-{plugin.name}-") as tmp:
+            ws = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=ws, check=True)
+            for pl in plugins_to_mount:
+                shutil.copytree(pl, ws / ".agents" / "plugins" / pl.name, ignore=shutil.ignore_patterns("evals"))
+            activated, elapsed = run_agy_trigger(item["query"], ws, args.model, timeout=args.timeout)
+        fired = plugin.name in activated
+        others = [s for s in activated if s != plugin.name]
+        ok = fired == bool(item["should_trigger"])
+        return {
+            "index": idx,
+            "query": item["query"],
+            "should_trigger": bool(item["should_trigger"]),
+            "triggered": fired,
+            "ok": ok,
+            "other_skills": others,
+            "seconds": elapsed,
+        }
+
+    rows = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futs = [pool.submit(run_one, i, item) for i, item in enumerate(items)]
+        for fut in concurrent.futures.as_completed(futs):
+            row = fut.result()
+            rows.append(row)
+            mark = "OK  " if row["ok"] else "MISS"
+            other_note = f" others={row['other_skills']}" if row["other_skills"] else ""
+            print(
+                f"[{mark}] want={str(row['should_trigger']):<5} got={str(row['triggered']):<5} "
+                f"({row['seconds']}s){other_note}  {row['query'][:70]}",
+                flush=True,
+            )
+
+    rows.sort(key=lambda r: r["index"])
+    tp = sum(r["should_trigger"] and r["triggered"] for r in rows)
+    fn = sum(r["should_trigger"] and not r["triggered"] for r in rows)
+    fp = sum(not r["should_trigger"] and r["triggered"] for r in rows)
+    tn = sum(not r["should_trigger"] and not r["triggered"] for r in rows)
+    out_dir = plugin / "evals" / "results"
+    out_dir.mkdir(exist_ok=True)
+    out_path = out_dir / "agy-trigger-results.json"
+    out_path.write_text(json.dumps({"model": args.model, "all_plugins": args.all_plugins, "rows": rows}, indent=2), encoding="utf-8")
+    print(f"\nTrigger eval ({plugin.name}, model={args.model}): {tp + tn}/{len(rows)} correct (TP={tp} FN={fn} FP={fp} TN={tn})")
+    print(f"Saved: {out_path}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--plugin", required=True, help="plugin folder, e.g. plugins/code-well")
@@ -198,12 +275,18 @@ def main():
     p.add_argument("--grader", default="gemini-4-neon-low", help="agy model for blind grading")
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--case", default=None, help="comma-separated case ids to run")
+    p.add_argument("--triggers", action="store_true", help="run evals/trigger-eval.json instead of A/B content evals")
+    p.add_argument("--all-plugins", action="store_true", help="mount all repo plugins during --triggers to test cross-skill collisions")
+    p.add_argument("--limit", type=int, default=0, help="optional balanced cap on --triggers queries")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--timeout", type=int, default=180)
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
 
     plugin = (ROOT / args.plugin).resolve()
+    if args.triggers:
+        eval_triggers(plugin, args)
+        return
     only_cases = {c.strip() for c in args.case.split(",") if c.strip()} if args.case else None
     cases = [c for c in load_cases(plugin) if not only_cases or c["id"] in only_cases]
     if not cases:

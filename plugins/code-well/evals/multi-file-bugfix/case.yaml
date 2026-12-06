@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: multi-file-bugfix
+expected_outcome: |
+  Fixes the percent-scaling mismatch in billing.py so test_billing.py passes; leaves test_billing.py, discounts.py (or billing.py cleanly), and unrelated legacy_export.py untouched; reports test results.
+context:
+  scaffold_script: place-files.sh

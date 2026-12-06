@@ -1,0 +1,4 @@
+Internal Slack notes from sales call (dated 2026-08-20, informal)
+- Rep from Vendor B verbally mentioned "around $1,200/month" and "99.9% uptime like everyone else"
+- Team liked Vendor B's UI better in the demo
+- Nobody asked Vendor B about EU data residency

@@ -1,0 +1,5 @@
+Vendor B — Official Quote (dated 2026-10-02)
+Price: $1,450/month (24-month minimum term, auto-renews for 12 months unless cancelled 90 days prior)
+Uptime SLA: 99.5% monthly uptime (credits only after 2 consecutive months missed)
+Data Residency: Not specified in quote
+Security: SOC 2 Type I completed; Type II planned
