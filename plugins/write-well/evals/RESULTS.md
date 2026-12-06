@@ -35,3 +35,16 @@ Caveats:
 - One run per configuration. `claude plugin eval` (3 runs per case) couldn't run where these results were produced, because Claude Code wasn't signed in there.
 - The skill's author also wrote the checks, so they may favour what the skill asks for. The blind rankings measure overall quality beyond that.
 - Graders were Claude agents, not people.
+
+## Antigravity live A/B: write-well vs. no skill (2026-12-06)
+
+Model under test: `gemini-4-neon-medium` via `agy` (blind position-swapped grader: `gemini-4-neon-low`). The skill arm mounted `plugins/write-well/` in `.agents/plugins/write-well/` and sent `prompt.md` untouched, testing both automatic skill triggering and content (`python3 tools/run_agy_eval.py --plugin plugins/write-well`).
+
+| | **write-well** | No skill |
+|---|---|---|
+| Checks passed | **30/30** | 28/30 |
+| Pairwise (both orders) | **6 of 10** | 2 of 10 (2 ties) |
+| Total words across all answers | 2,326 | 2,154 |
+
+- Won pairwise on `flight-cancelled` (3/3 vs 1/3), `novice-cholesterol`, `refund-rewrite`, `ssh-setup`, `upload-error`, and `poem-control`; tied on `simple-control` and `release-email`.
+- Both baseline wins (`expert-postgres`, `deposit-non-native`) passed 3/3 on both arms and came down to a factual slip on Postgres cross-type indexing and a shorter baseline answer with Vietnamese translations rather than skill wording.
