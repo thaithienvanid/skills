@@ -8,6 +8,7 @@ Small, tested [Agent Skills](https://agentskills.io) for Claude, Antigravity and
 |---|---|---|
 | [think-well](plugins/think-well) | Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence, keep easy requests light. | [evals](plugins/think-well/evals/RESULTS.md) |
 | [code-well](plugins/code-well) | Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, reuse what exists, never game the tests. | [evals](plugins/code-well/evals/RESULTS.md) |
+| [write-well](plugins/write-well) | Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader, with exact numbers and conditions kept and short questions kept short. | [evals](plugins/write-well/evals/RESULTS.md) |
 
 ## Install
 
@@ -21,6 +22,7 @@ Inside a Claude Code session:
 /plugin marketplace add thaithienvanid/skills
 /plugin install think-well@thaithienvanid
 /plugin install code-well@thaithienvanid
+/plugin install write-well@thaithienvanid
 ```
 
 Or from your terminal:
@@ -29,6 +31,7 @@ Or from your terminal:
 claude plugin marketplace add thaithienvanid/skills
 claude plugin install think-well@thaithienvanid
 claude plugin install code-well@thaithienvanid
+claude plugin install write-well@thaithienvanid
 ```
 
 Either way installs at **user scope** by default: just for you, in every project. To share with your team, use **project scope** from the project folder:
@@ -58,6 +61,7 @@ Each plugin ships a native `.antigravity-plugin/plugin.json` manifest. From a lo
 ```
 agy plugin install ./plugins/think-well
 agy plugin install ./plugins/code-well
+agy plugin install ./plugins/write-well
 ```
 
 Or register the clone's `plugins/` folder once in `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (project) so Antigravity discovers every plugin in this repo automatically:

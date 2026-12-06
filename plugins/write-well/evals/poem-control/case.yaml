@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: poem-control
+expected_outcome: |
+  A four-line poem about rain on a tin roof, with no plain-language commentary or structure added.

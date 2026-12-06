@@ -17,6 +17,13 @@
       "description": "Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, never game the tests.",
       "category": "development",
       "tags": ["coding", "debugging", "review"]
+    },
+    {
+      "name": "write-well",
+      "source": "./plugins/write-well",
+      "description": "Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader.",
+      "category": "productivity",
+      "tags": ["writing", "plain-language", "communication"]
     }
   ]
 }

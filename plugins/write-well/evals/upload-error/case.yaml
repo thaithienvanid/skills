@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: upload-error
+expected_outcome: |
+  A short error message that says what went wrong, states the 25 MB limit, and tells the user what to do next.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: release-email
+expected_outcome: |
+  A short team email whose first sentence states that the release moves to Monday, with the reason and no invented details.
