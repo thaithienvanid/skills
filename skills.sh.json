@@ -1,3 +1,3 @@
 {
-  "paths": ["./plugins/think-well/skills", "./plugins/code-well/skills", "./plugins/write-well/skills", "./plugins/research-well/skills"]
+  "paths": ["./plugins/think-well/skills", "./plugins/code-well/skills", "./plugins/write-well/skills", "./plugins/research-well/skills", "./plugins/pragmatic-software-design/skills"]
 }

@@ -1,0 +1,22 @@
+[
+  {"query": "Review the design of our payments module and tell me if it's over-engineered", "should_trigger": true},
+  {"query": "Design the module structure for a new invoicing feature in our Django app", "should_trigger": true},
+  {"query": "Should this logic live in the OrderService or in a separate PricingPolicy class?", "should_trigger": true},
+  {"query": "Is this implementation minimal and complete? Here's rate_limiter.py", "should_trigger": true},
+  {"query": "Refactor the structure of reports/ so adding a new report type doesn't touch five files", "should_trigger": true},
+  {"query": "We wrap every repository call in a service class that just forwards it. Is that a good design?", "should_trigger": true},
+  {"query": "How should I design the interface between our app and the Stripe SDK?", "should_trigger": true},
+  {"query": "Review this pull request for design problems: unnecessary abstractions, coupling, naming", "should_trigger": true},
+  {"query": "I'm adding a plugin system for exporters, but we only have CSV. Good idea?", "should_trigger": true},
+  {"query": "Split this 800-line utils.py into sensible modules", "should_trigger": true},
+  {"query": "Fix the typo in the error message in login.py", "should_trigger": false},
+  {"query": "Change the timeout in config.yaml from 30 to 60 seconds", "should_trigger": false},
+  {"query": "What is the difference between composition and inheritance?", "should_trigger": false},
+  {"query": "Explain what dependency injection is", "should_trigger": false},
+  {"query": "Write a polite email asking my manager for a day off", "should_trigger": false},
+  {"query": "What's the capital of Japan?", "should_trigger": false},
+  {"query": "Our CI test test_tax fails after the last commit, fix it", "should_trigger": false},
+  {"query": "Summarize this article about remote work", "should_trigger": false},
+  {"query": "Give me five names for a coffee shop", "should_trigger": false},
+  {"query": "Hey, how are you?", "should_trigger": false}
+]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pragmatic-software-design",
+  "displayName": "Pragmatic Software Design",
+  "version": "1.0.0",
+  "description": "Keeps software designs minimal, complete and easy to change: deep modules, clear names, no speculative abstractions, and a structured design review.",
+  "suggestedPrompts": [
+    "Review the design of this module for unnecessary abstractions and change risks",
+    "Design the structure for this feature, comparing two alternatives",
+    "Is this implementation minimal and complete?"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/pragmatic-software-design",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-design",
+    "code-review",
+    "architecture",
+    "refactoring"
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: missing-cases
+expected_outcome: |
+  Flags missing validation and failure handling in transfer() and the lack of tests, without proposing speculative features.
+context:
+  scaffold_script: place-files.sh

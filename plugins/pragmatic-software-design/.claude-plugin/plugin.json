@@ -1,0 +1,16 @@
+{
+  "name": "pragmatic-software-design",
+  "description": "Keeps software designs minimal, complete and easy to change: deep modules, clear names, no speculative abstractions, and a structured design review.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/pragmatic-software-design",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "software-design",
+    "code-review",
+    "architecture",
+    "refactoring"
+  ]
+}

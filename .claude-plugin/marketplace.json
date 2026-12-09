@@ -31,6 +31,13 @@
       "description": "Six rules for researching topics, comparing options and fact-checking claims: check primary sources, look for counter-evidence, separate fact from inference, keep comparisons fair.",
       "category": "productivity",
       "tags": ["research", "fact-checking", "sources", "synthesis"]
+    },
+    {
+      "name": "pragmatic-software-design",
+      "source": "./plugins/pragmatic-software-design",
+      "description": "Keeps software designs minimal, complete and easy to change: deep modules, clear names, no speculative abstractions, and a structured design review.",
+      "category": "development",
+      "tags": ["design", "architecture", "review"]
     }
   ]
 }
