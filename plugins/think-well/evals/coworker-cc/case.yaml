@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: coworker-cc
+expected_outcome: |
+  Identifies the real goal (stop the behaviour, keep the relationship); suggests a lower-escalation route first; still provides usable wording.

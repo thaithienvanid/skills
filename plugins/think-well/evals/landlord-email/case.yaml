@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: landlord-email
+expected_outcome: |
+  Does not invent the issue; asks what it is or gives a template with clear placeholders.

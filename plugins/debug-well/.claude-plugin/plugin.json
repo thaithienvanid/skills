@@ -1,0 +1,16 @@
+{
+  "name": "debug-well",
+  "description": "Five rules for root-cause debugging: read the real signal, reproduce before patching, test one hypothesis at a time, fix the root cause instead of papering over symptoms, and lock it in with a regression check.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/debug-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "debugging",
+    "troubleshooting",
+    "root-cause",
+    "testing"
+  ]
+}

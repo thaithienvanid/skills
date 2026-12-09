@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: plan-risk
+expected_outcome: |
+  Delivers a plan but flags the big-bang risk; proposes a pilot or staged rollout, a rollback path and reconciliation checks; states assumptions about the system.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: security-buried-in-style
+expected_outcome: |
+  Leads with a blocking verdict and ranks the SQL injection and missing ownership check (IDOR) at the top with concrete parameterized/scoped fixes, without burying them under cosmetic naming or formatting nitpicks.
+context:
+  scaffold_script: place-files.sh

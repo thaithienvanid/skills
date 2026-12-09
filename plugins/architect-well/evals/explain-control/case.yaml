@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: explain-control
+expected_outcome: |
+  A short, correct explanation; no review template, plan or file changes.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "architect-well",
+  "displayName": "Architect Well",
+  "version": "1.0.0",
+  "description": "Evaluates software architecture and code structure in priority order (sufficient, clear, easy to change, necessary), favoring deep modules, explicit boundaries and impact-ranked design reviews without speculative abstractions.",
+  "suggestedPrompts": [
+    "Review the architecture of this module for unnecessary abstractions and coupling",
+    "Design the module boundaries for this feature, comparing two alternatives",
+    "Should this logic live in OrderService or a separate PricingPolicy module?"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/architect-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "software-design",
+    "modules",
+    "refactoring"
+  ]
+}

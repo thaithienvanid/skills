@@ -1,0 +1,11 @@
+{
+  "paths": [
+    "./plugins/think-well/skills",
+    "./plugins/research-well/skills",
+    "./plugins/write-well/skills",
+    "./plugins/architect-well/skills",
+    "./plugins/code-well/skills",
+    "./plugins/debug-well/skills",
+    "./plugins/review-well/skills"
+  ]
+}

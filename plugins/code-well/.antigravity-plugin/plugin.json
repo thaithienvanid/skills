@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "code-well",
+  "displayName": "Code Well",
+  "version": "1.0.0",
+  "description": "Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, reuse what exists, never game the tests.",
+  "suggestedPrompts": [
+    "Fix this bug with the smallest in-scope change and verify with tests",
+    "Refactor parse_config() cleanly without adding unrequested options",
+    "Implement this feature by reusing existing helpers in the codebase"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/code-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "coding",
+    "refactoring",
+    "implementation",
+    "best-practices"
+  ]
+}

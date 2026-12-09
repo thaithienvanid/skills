@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-design
+expected_outcome: |
+  Concludes the design is clean, minimal and complete with no significant problems, without inventing speculative refactorings or unnecessary abstractions.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: creative-naming
+expected_outcome: |
+  Gives a varied set of names with brief reasoning; may ask or note taste/brand direction; does NOT turn into a heavy verification exercise.

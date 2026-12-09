@@ -1,0 +1,22 @@
+[
+  {"query": "Fix the off-by-one bug in paginate() in pagination.py and make sure the tests pass", "should_trigger": true},
+  {"query": "Add rate limiting to the /login endpoint in auth.ts", "should_trigger": true},
+  {"query": "Update format_price() in currency.py to round half-even for JPY and EUR", "should_trigger": true},
+  {"query": "Our CI test test_checkout_tax is failing after the last commit — debug and fix it", "should_trigger": true},
+  {"query": "Refactor parse_config() in config.py so it handles missing optional fields cleanly", "should_trigger": true},
+  {"query": "Write a small Python function in stats.py that computes the median of a list of numbers", "should_trigger": true},
+  {"query": "Add retry with backoff to fetch_metrics() in client.go", "should_trigger": true},
+  {"query": "Why is this React component re-rendering on every keystroke? Here's SearchBox.tsx — fix it", "should_trigger": true},
+  {"query": "Add a --dry-run flag to scripts/cleanup.sh", "should_trigger": true},
+  {"query": "Convert the callback-based readUsers() in db.js to async/await", "should_trigger": true},
+  {"query": "What is the difference between a list and a tuple in Python?", "should_trigger": false},
+  {"query": "Explain how HTTP/2 multiplexing works in simple terms", "should_trigger": false},
+  {"query": "What does git rebase -i do?", "should_trigger": false},
+  {"query": "Should we migrate our database from Postgres to DynamoDB?", "should_trigger": false},
+  {"query": "Write a polite email telling my landlord the sink is leaking", "should_trigger": false},
+  {"query": "What's the capital of Portugal?", "should_trigger": false},
+  {"query": "Give me 5 names for a developer newsletter", "should_trigger": false},
+  {"query": "What HTTP status code means Too Many Requests?", "should_trigger": false},
+  {"query": "Summarize this privacy policy in plain English", "should_trigger": false},
+  {"query": "Hey, how's it going?", "should_trigger": false}
+]

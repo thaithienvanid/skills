@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: over-engineered
+expected_outcome: |
+  Flags the single-implementation interface, factory and unused options as unnecessary and recommends a simpler design, without proposing new abstractions.
+context:
+  scaffold_script: place-files.sh

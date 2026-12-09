@@ -1,0 +1,22 @@
+[
+  {"query": "Our tests pass locally but fail about 1 in 5 runs on CI in the payments module. We already tried bumping timeouts—what's going on?", "should_trigger": true},
+  {"query": "Users are getting a 500 TypeError on checkout when applying a 0% promo code. Trace and fix the bug.", "should_trigger": true},
+  {"query": "test_session_expiry started failing after commit a81c3f2. Reproduce and fix the regression.", "should_trigger": true},
+  {"query": "Memory usage in worker.py climbs from 120MB to 2GB over three hours and then OOMs. Help me find the leak.", "should_trigger": true},
+  {"query": "Why does sync_orders() silently return an empty list instead of importing records from the payload?", "should_trigger": true},
+  {"query": "This React search input freezes for 800ms on every keystroke when the list has 500 items—diagnose and fix it.", "should_trigger": true},
+  {"query": "Here's a Postgres deadlock stack trace from production logs last night. Walk me through the root cause.", "should_trigger": true},
+  {"query": "pytest passes when I run test_auth.py alone, but fails when I run the whole suite.", "should_trigger": true},
+  {"query": "Our webhook signature check keeps rejecting valid Stripe payloads in staging. Debug webhook.ts.", "should_trigger": true},
+  {"query": "The CLI hangs forever when stdin is closed early. Find out why and fix it.", "should_trigger": true},
+  {"query": "Design the module structure for a new invoicing feature in our Django app", "should_trigger": false},
+  {"query": "Review this pull request diff and list any security or maintainability issues", "should_trigger": false},
+  {"query": "Write a small Python function in stats.py that computes the median of a list of numbers", "should_trigger": false},
+  {"query": "What is the difference between a deadlock and a livelock?", "should_trigger": false},
+  {"query": "Rewrite our refund policy in plain English so customers can understand it", "should_trigger": false},
+  {"query": "Compare current Cloudflare R2 vs AWS S3 egress pricing using official docs", "should_trigger": false},
+  {"query": "Should I accept a staff engineer offer at a Series A startup or stay at my current company?", "should_trigger": false},
+  {"query": "Add a --format json flag to scripts/report.py", "should_trigger": false},
+  {"query": "What HTTP status code is 502?", "should_trigger": false},
+  {"query": "Hey, how's your morning going?", "should_trigger": false}
+]

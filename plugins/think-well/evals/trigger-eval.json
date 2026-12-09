@@ -1,0 +1,22 @@
+[
+  {"query": "my cofounder wants to raise a $2M seed at a $20M cap but we only have $8k MRR. is that crazy or should i push back? we have 2 other term sheets at lower valuations", "should_trigger": true},
+  {"query": "I've been offered a team lead role but it means giving up most of my hands-on design work. I'm 34, been an IC for 9 years. Help me think this through properly", "should_trigger": true},
+  {"query": "Our NPS dropped from 42 to 28 this quarter right after we changed our onboarding emails. Marketing wants to revert immediately. Is that the right call?", "should_trigger": true},
+  {"query": "a news article says a new study proves intermittent fasting adds 5 years to lifespan. should i start doing it? I'm 52 and on metformin", "should_trigger": true},
+  {"query": "We're planning to move our whole 40-person office to a 4-day week starting January. Draft the rollout plan for leadership.", "should_trigger": true},
+  {"query": "two of our suppliers quoted wildly different lead times for the same part (3 weeks vs 14 weeks). which one do i believe for the production schedule?", "should_trigger": true},
+  {"query": "Our top enterprise customer wants an exclusive custom feature for $120k, which would delay our Q1 roadmap by 6 weeks. Should we take the deal?", "should_trigger": true},
+  {"query": "Should our nonprofit accept a large donation from a company that's currently facing a pollution lawsuit? Board meets Thursday.", "should_trigger": true},
+  {"query": "landlord wants to raise rent 18% at renewal in 3 weeks, says it's market rate. comparable listings near me look about 8-10% higher than what i pay now. what should i do", "should_trigger": true},
+  {"query": "My cofounder wants to rewrite our working Rails backend in Rust right before our Series A fundraise in 4 months to show technical strength. Is that smart?", "should_trigger": true},
+  {"query": "what's the capital of Canada", "should_trigger": false},
+  {"query": "convert 72 fahrenheit to celsius", "should_trigger": false},
+  {"query": "fix the typo in this sentence: 'Their going to the meeting tomorow'", "should_trigger": false},
+  {"query": "give me 10 fun names for a golden retriever puppy", "should_trigger": false},
+  {"query": "write a haiku about autumn rain in Hanoi", "should_trigger": false},
+  {"query": "rename the variable `tmp` to `retryCount` everywhere in utils.py", "should_trigger": false},
+  {"query": "translate 'thank you for your patience' into Japanese, polite form", "should_trigger": false},
+  {"query": "summarize this paragraph in one sentence: The quarterly meeting covered budget updates, the new hire onboarding schedule, and a reminder about the holiday party.", "should_trigger": false},
+  {"query": "what does EBITDA stand for", "should_trigger": false},
+  {"query": "hey how's it going, just wanted to chat for a bit before bed", "should_trigger": false}
+]

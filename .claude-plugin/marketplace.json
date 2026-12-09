@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "thaithienvanid",
+  "description": "Small, tested Agent Skills for Claude and other agents: an orthogonal *-well skills box where each skill is a separate plugin you can switch on or off.",
+  "owner": { "name": "thaithienvanid", "url": "https://github.com/thaithienvanid" },
+  "plugins": [
+    {
+      "name": "think-well",
+      "source": "./plugins/think-well",
+      "description": "Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence.",
+      "category": "productivity",
+      "tags": ["reasoning", "decisions", "analysis"]
+    },
+    {
+      "name": "research-well",
+      "source": "./plugins/research-well",
+      "description": "Six rules for researching topics, comparing options and fact-checking claims: check primary sources, look for counter-evidence, separate fact from inference, keep comparisons fair.",
+      "category": "productivity",
+      "tags": ["research", "fact-checking", "sources", "synthesis"]
+    },
+    {
+      "name": "write-well",
+      "source": "./plugins/write-well",
+      "description": "Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader, keeping exact conditions and short answers short.",
+      "category": "productivity",
+      "tags": ["writing", "plain-language", "communication"]
+    },
+    {
+      "name": "architect-well",
+      "source": "./plugins/architect-well",
+      "description": "Evaluates software architecture and code structure in priority order (sufficient, clear, easy to change, necessary), favoring deep modules, explicit boundaries and impact-ranked design reviews.",
+      "category": "development",
+      "tags": ["architecture", "software-design", "modules", "refactoring"]
+    },
+    {
+      "name": "code-well",
+      "source": "./plugins/code-well",
+      "description": "Keeps coding changes small, in scope and honestly verified: no speculative code, no drive-by edits, reuse what exists, never game the tests.",
+      "category": "development",
+      "tags": ["coding", "refactoring", "implementation"]
+    },
+    {
+      "name": "debug-well",
+      "source": "./plugins/debug-well",
+      "description": "Five rules for root-cause debugging: read the real signal, reproduce before patching, test one hypothesis at a time, fix the root cause instead of symptoms, and lock it in with a regression check.",
+      "category": "development",
+      "tags": ["debugging", "troubleshooting", "root-cause", "testing"]
+    },
+    {
+      "name": "review-well",
+      "source": "./plugins/review-well",
+      "description": "Five rules for high-signal code and PR reviews: check context and callers first, prioritize real bugs and security risks over nitpicks, lead with a verdict, rank actionable findings, and stay concise on clean code.",
+      "category": "development",
+      "tags": ["code-review", "pull-requests", "security", "quality"]
+    }
+  ]
+}

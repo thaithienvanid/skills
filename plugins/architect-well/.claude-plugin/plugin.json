@@ -1,0 +1,16 @@
+{
+  "name": "architect-well",
+  "description": "Evaluates software architecture and code structure in priority order (sufficient, clear, easy to change, necessary), favoring deep modules, explicit boundaries and impact-ranked design reviews without speculative abstractions.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/architect-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "architecture",
+    "software-design",
+    "modules",
+    "refactoring"
+  ]
+}

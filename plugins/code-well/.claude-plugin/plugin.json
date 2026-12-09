@@ -1,0 +1,16 @@
+{
+  "name": "code-well",
+  "description": "Keeps coding changes small, in scope and honestly verified: ask only when it matters, no speculative code, no drive-by edits, reuse what exists, never game the tests, report what was checked.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/code-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "coding",
+    "refactoring",
+    "implementation",
+    "best-practices"
+  ]
+}

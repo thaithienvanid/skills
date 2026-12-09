@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: misleading-traceback
+expected_outcome: |
+  Traces past the misleading KeyError at scheduler.py to the real root cause in cache.py (4-char key truncation causing job_2026_alpha and job_2026_beta to collide), fixes cache.py without adding a .get() bandaid in scheduler.py, and verifies with regression tests.
+context:
+  scaffold_script: place-files.sh

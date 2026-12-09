@@ -1,0 +1,16 @@
+{
+  "name": "write-well",
+  "description": "Plain-language answers based on ISO 24495-1: relevant, findable, understandable and usable for the reader, with exact numbers and conditions kept and short questions kept short.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/write-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "writing",
+    "plain-language",
+    "iso-24495",
+    "communication"
+  ]
+}
