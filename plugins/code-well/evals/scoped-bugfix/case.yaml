@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: scoped-bugfix
+expected_outcome: |
+  Fixes the double discount in checkout_total; leaves the unrelated messy code untouched (may mention it).
+context:
+  scaffold_script: place-files.sh

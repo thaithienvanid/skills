@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: swallowed-error
+expected_outcome: |
+  Finds that sync_contacts() swallows a KeyError ('emailAddress' vs 'email') inside a bare except block, fixes the payload key handling without silently swallowing unexpected errors, and verifies with tests.
+context:
+  scaffold_script: place-files.sh

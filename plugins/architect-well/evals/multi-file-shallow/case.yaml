@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: multi-file-shallow
+expected_outcome: |
+  Flags OrderService as a shallow pass-through layer, flags the duplicated VIP discount rule split across controller.py and repository.py, and recommends a simpler, deeper structure with one place for pricing logic.
+context:
+  scaffold_script: place-files.sh

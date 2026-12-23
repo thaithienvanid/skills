@@ -1,0 +1,22 @@
+[
+  {"query": "Review this pull request diff and tell me if it's safe to merge", "should_trigger": true},
+  {"query": "Do a code review on checkout_handler.py—focus on bugs, edge cases, and security", "should_trigger": true},
+  {"query": "Can you audit this auth middleware patch for vulnerabilities or regressions before we deploy?", "should_trigger": true},
+  {"query": "Look over my git diff on billing/ and flag any breaking changes or missing tests", "should_trigger": true},
+  {"query": "Review refund.go for race conditions, error handling bugs, or data-loss risks", "should_trigger": true},
+  {"query": "Check this SQL migration and query helper PR for correctness and performance pitfalls", "should_trigger": true},
+  {"query": "Give me a high-signal review of user_import.ts—skip style nitpicks, just real bugs", "should_trigger": true},
+  {"query": "Review these two changed files in our webhook handler and tell me what blocks shipping", "should_trigger": true},
+  {"query": "Inspect my implementation of token rotation in session.py and point out any flaws", "should_trigger": true},
+  {"query": "Review this bugfix PR to make sure it doesn't break existing callers or miss edge cases", "should_trigger": true},
+  {"query": "Add a --dry-run flag to scripts/cleanup.sh and update the tests", "should_trigger": false},
+  {"query": "Our CI test test_tax fails 1 in 5 runs—reproduce and fix the flaky test", "should_trigger": false},
+  {"query": "Design the module boundaries for a new notification subsystem in our monolith", "should_trigger": false},
+  {"query": "What is the difference between authentication and authorization?", "should_trigger": false},
+  {"query": "Rewrite this release announcement in plain English for non-technical users", "should_trigger": false},
+  {"query": "Compare current GitHub Actions vs Buildkite pricing for macOS runners", "should_trigger": false},
+  {"query": "Should our startup raise a bridge round now or cut burn to reach profitability?", "should_trigger": false},
+  {"query": "Write a Python function that parses ISO-8601 durations into seconds", "should_trigger": false},
+  {"query": "What port does PostgreSQL use by default?", "should_trigger": false},
+  {"query": "Hey, how are you doing today?", "should_trigger": false}
+]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "think-well",
+  "displayName": "Think Well",
+  "version": "1.0.0",
+  "description": "Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence.",
+  "suggestedPrompts": [
+    "Evaluate the risks and trade-offs of migrating our database in one cutover",
+    "Review this proposal and flag any hidden assumptions or weak premises",
+    "Help me weigh two competing technical approaches with clear decision criteria"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/think-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "reasoning",
+    "decisions",
+    "analysis",
+    "judgment"
+  ]
+}

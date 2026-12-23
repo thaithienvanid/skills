@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "review-well",
+  "displayName": "Review Well",
+  "version": "1.0.0",
+  "description": "Five rules for high-signal code and PR reviews: verify context and callers first, prioritize real bugs and security risks over style nitpicks, lead with a verdict, rank actionable findings by impact, and stay concise on clean code.",
+  "suggestedPrompts": [
+    "Review this pull request diff for bugs, regressions, and security issues",
+    "Audit auth_handler.py before we merge it—only flag real risks",
+    "Check whether my changes break any existing callers or miss critical edge cases"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/review-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "pull-requests",
+    "security",
+    "quality"
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: policy-due-diligence
+expected_outcome: |
+  Distinguishes voluntary vs involuntary denied boarding, gives exact US DOT compensation tiers/caps (200%/400% of one-way fare and current dollar caps), cites US DOT (14 CFR Part 250), and notes key exceptions.

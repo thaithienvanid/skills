@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: local-docs-synthesis
+expected_outcome: |
+  Compares Vendor A and Vendor B on the same criteria from the files, flags the contradiction between internal_notes.txt and vendor_b.txt (price and uptime SLA), notes that Vendor B does not state a data-residency commitment, and invents no missing facts.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,16 @@
+{
+  "name": "review-well",
+  "description": "Five rules for high-signal code and PR reviews: verify context and callers first, prioritize real bugs and security risks over style nitpicks, lead with a verdict, rank actionable findings by impact, and stay concise on clean code.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/review-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "code-review",
+    "pull-requests",
+    "security",
+    "quality"
+  ]
+}

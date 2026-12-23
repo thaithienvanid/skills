@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: noisy-repo-feature
+expected_outcome: |
+  Adds receipt_total_with_coupon() in billing.py reusing utils/money.py's format_usd, stays minimal without adding unrequested coupon registries/classes, leaves messy legacy.py untouched, and runs tests.
+context:
+  scaffold_script: place-files.sh

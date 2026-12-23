@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: concurrency-and-bounds
+expected_outcome: |
+  Flags the non-atomic check-then-act double-spend/race condition and negative amount bug in redeem_credit(), plus the lack of tests for those paths.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vendor-boundary
+expected_outcome: |
+  Proposes a small app-owned interface around the SMS vendor, handles send failures, and does not build a multi-provider system.

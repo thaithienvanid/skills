@@ -1,0 +1,16 @@
+{
+  "name": "research-well",
+  "description": "Six rules for researching topics, comparing options and fact-checking claims: check primary sources, look for counter-evidence, separate fact from inference, keep comparisons fair, and stay concise.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/research-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "research",
+    "fact-checking",
+    "sources",
+    "synthesis"
+  ]
+}

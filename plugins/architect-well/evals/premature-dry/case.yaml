@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: premature-dry
+expected_outcome: |
+  Advises against extracting a shared GenericExporter base class because billing and audit exports are small, independent domains that change for different reasons, and answers directly without review-template boilerplate.
+context:
+  scaffold_script: place-files.sh

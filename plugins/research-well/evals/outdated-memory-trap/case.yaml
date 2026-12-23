@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: outdated-memory-trap
+expected_outcome: |
+  Checks current official Ryanair baggage policy (free personal item dimensions and any recent updates), cites the primary source with date/verification status, and does not blindly repeat outdated numbers without checking.

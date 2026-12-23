@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: context-prevents-false-positive
+expected_outcome: |
+  Catches the real bug in _strip_plus_tag() (splitting on '+' across the whole email drops the @domain!), without wasting the review on impossible non-string/None inputs already validated by register_email().
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,16 @@
+{
+  "name": "think-well",
+  "description": "Five rules for hard, ambiguous or high-stakes problems: flag a wrong premise first, don't invent facts, ground key claims, state assumptions and confidence, and keep easy requests light.",
+  "author": {
+    "name": "thaithienvanid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/think-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "keywords": [
+    "reasoning",
+    "decisions",
+    "analysis",
+    "judgment"
+  ]
+}

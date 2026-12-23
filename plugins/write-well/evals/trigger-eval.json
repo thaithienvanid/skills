@@ -1,0 +1,22 @@
+[
+  {"query": "explain in simple terms what a mortgage offset account is and whether it's worth it", "should_trigger": true},
+  {"query": "my landlord sent this notice and I don't understand it, can you explain what it means for me? 'Tenant shall remit arrears within 14 days of service hereof, failing which proceedings may be commenced.'", "should_trigger": true},
+  {"query": "rewrite our cookie banner text so normal people understand it: 'We utilise cookies and similar technologies to enhance functionality and analyse usage, pursuant to our privacy policy.'", "should_trigger": true},
+  {"query": "write onboarding instructions for new staff on how to request leave in our HR system", "should_trigger": true},
+  {"query": "what happens if I miss a payment on my credit card?", "should_trigger": true},
+  {"query": "write the message our app shows when a user's session has expired", "should_trigger": true},
+  {"query": "summarize this policy for our customers in plain English: refunds are processed within 5–7 business days subject to verification", "should_trigger": true},
+  {"query": "how do I renew my passport if I'm living abroad?", "should_trigger": true},
+  {"query": "can you explain my blood test result, ferritin 12 ug/L, the doctor said it's low", "should_trigger": true},
+  {"query": "write an email to customers explaining that our prices go up 8% on March 1", "should_trigger": true},
+  {"query": "write a sonnet about the sea at night", "should_trigger": false},
+  {"query": "refactor this function to use async/await instead of callbacks", "should_trigger": false},
+  {"query": "what's 17 times 23", "should_trigger": false},
+  {"query": "give me 10 names for a coffee shop", "should_trigger": false},
+  {"query": "translate 'see you tomorrow' into French", "should_trigger": false},
+  {"query": "write a short story about a robot who learns to paint", "should_trigger": false},
+  {"query": "fix the failing test in test_parser.py", "should_trigger": false},
+  {"query": "hey, how's your day going?", "should_trigger": false},
+  {"query": "convert this JSON to YAML: {\"a\": 1, \"b\": [2, 3]}", "should_trigger": false},
+  {"query": "write a SQL query that counts orders per customer in 2025", "should_trigger": false}
+]

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: caller-contract-break
+expected_outcome: |
+  Checks callers in the repo and catches that changing get_user() to return {} instead of None when missing breaks auth.py's `if user is None:` check (allowing unauthenticated requests through).
+context:
+  scaffold_script: place-files.sh

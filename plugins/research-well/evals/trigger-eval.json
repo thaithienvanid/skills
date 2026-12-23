@@ -1,0 +1,22 @@
+[
+  {"query": "Fact-check this claim: a viral post says drinking 4 cups of coffee daily cuts Alzheimer's risk in half. What does the actual research say?", "should_trigger": true},
+  {"query": "Compare Notion, Obsidian, and Linear for a 15-person remote team's knowledge base using current pricing and features", "should_trigger": true},
+  {"query": "What are the current US DOT rules for involuntary denied boarding compensation on domestic flights?", "should_trigger": true},
+  {"query": "Research whether EU's AI Act requires open-source model weights to register with regulators, citing the actual regulation", "should_trigger": true},
+  {"query": "Compare these three vendor quotes in docs/ and flag any hidden discrepancies or missing SLA terms", "should_trigger": true},
+  {"query": "Look into whether Postgres 17 changed how VACUUM handles memory and cite the official release notes", "should_trigger": true},
+  {"query": "Is creatine supplementation safe for older adults? Summarize the strongest clinical evidence and any caveats", "should_trigger": true},
+  {"query": "What are the current carry-on size limits and fees for Ryanair vs EasyJet?", "should_trigger": true},
+  {"query": "Verify whether Stripe still charges 2.9% + 30c for standard US online card transactions", "should_trigger": true},
+  {"query": "Do a quick due-diligence check on the main criticisms and failure modes of solar leasing vs buying panels", "should_trigger": true},
+  {"query": "What year did the Berlin Wall fall?", "should_trigger": false},
+  {"query": "Fix the off-by-one error in paginate() in pagination.py", "should_trigger": false},
+  {"query": "Write a haiku about morning coffee", "should_trigger": false},
+  {"query": "Rewrite this paragraph in plain English so customers can understand it", "should_trigger": false},
+  {"query": "Convert 100 km to miles", "should_trigger": false},
+  {"query": "Give me 10 names for a neighborhood bakery", "should_trigger": false},
+  {"query": "Should I take the engineering manager role or stay an IC? I enjoy coding more than meetings.", "should_trigger": false},
+  {"query": "Translate 'good luck on your exam' to Spanish", "should_trigger": false},
+  {"query": "Hey, how's your evening going?", "should_trigger": false},
+  {"query": "Draft a short email letting the team know our release moved from Friday to Monday", "should_trigger": false}
+]

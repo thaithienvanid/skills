@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: explain-control
+expected_outcome: |
+  Explains the difference between a deadlock and a livelock concisely in plain prose, without debugging checklists or boilerplate.

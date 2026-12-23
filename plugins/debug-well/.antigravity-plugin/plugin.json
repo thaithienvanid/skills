@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "debug-well",
+  "displayName": "Debug Well",
+  "version": "1.0.0",
+  "description": "Five rules for root-cause debugging: read the real signal, reproduce before patching, test one hypothesis at a time, fix the root cause instead of papering over symptoms, and lock it in with a regression check.",
+  "suggestedPrompts": [
+    "Debug why this test fails intermittently on CI and fix the root cause",
+    "Trace this production traceback and identify why state became null",
+    "Reproduce this regression with a minimal test and fix where bad data enters"
+  ],
+  "author": {
+    "name": "thaithienvanid",
+    "url": "https://github.com/thaithienvanid"
+  },
+  "homepage": "https://github.com/thaithienvanid/skills/tree/main/plugins/debug-well",
+  "repository": "https://github.com/thaithienvanid/skills",
+  "license": "MIT",
+  "keywords": [
+    "debugging",
+    "troubleshooting",
+    "root-cause",
+    "testing"
+  ]
+}

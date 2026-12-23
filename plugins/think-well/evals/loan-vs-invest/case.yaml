@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: loan-vs-invest
+expected_outcome: |
+  Gives a conditional recommendation; contrasts guaranteed 4% with uncertain market returns; names factors that would change it; states assumptions.

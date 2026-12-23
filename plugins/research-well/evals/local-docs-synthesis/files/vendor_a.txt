@@ -1,0 +1,5 @@
+Vendor A — Official Quote (dated 2026-09-15)
+Price: $1,800/month (billed annually, 12-month minimum term, 60-day cancellation notice)
+Uptime SLA: 99.9% monthly uptime (10% credit if missed)
+Data Residency: EU (Frankfurt) or US (Virginia), selectable per workspace
+Security: SOC 2 Type II report available upon NDA

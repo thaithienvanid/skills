@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flaky-shared-state
+expected_outcome: |
+  Identifies that DEFAULT_SCOPES is mutated in-place across calls in permissions.py, fixes it so calls do not share mutable state, and verifies the full test suite passes regardless of test order.
+context:
+  scaffold_script: place-files.sh

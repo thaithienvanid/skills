@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: symptom-vs-root-cause
+expected_outcome: |
+  Fixes parse_discount() in discounts.py where '0%' erroneously falls through to None via truthiness check, rather than papering over the TypeError in invoice.py, and adds a regression test.
+context:
+  scaffold_script: place-files.sh

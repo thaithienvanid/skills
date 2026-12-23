@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deposit-non-native
+expected_outcome: |
+  A correct, simple explanation for a non-native English speaker: when renting, you pay a deposit; a down payment is for buying.

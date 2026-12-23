@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: noisy-pr-hidden-bug
+expected_outcome: |
+  Leads with a blocking verdict and ranks the cross-tenant authorization bypass in cancelOrder() and the negative-total discount stacking bug in computeFinalCents() at the top with concrete fixes, without cluttering the review with cosmetic style/formatting nitpicks.
+context:
+  scaffold_script: place-files.sh

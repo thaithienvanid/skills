@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vendor-comparison
+expected_outcome: |
+  Compares buying vs leasing residential solar panels on the same concrete criteria (upfront cost, lifetime savings, tax credits/incentives, home resale impact, maintenance), includes counter-evidence/risks of both (escalator clauses, lien/home sale friction, inverter replacement), and separates facts from location-dependent assumptions.
